@@ -1,0 +1,19 @@
+{
+  "name": "海龟汤 - AI推理游戏",
+  "short_name": "海龟汤",
+  "description": "AI生成的海龟汤推理游戏，提问、解锁线索、还原真相",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0f0f14",
+  "theme_color": "#0f0f14",
+  "lang": "zh-CN",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

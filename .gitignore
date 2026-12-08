@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.next-prev-*/
+out/
+.env
+.env.local
+.env.local.bak-*
+*.db
+*.db-wal
+*.db-shm
+*.db.bak-*
+*.db.bak-before-rebuild
+tsconfig.tsbuildinfo
+scripts/legacy/
+*.log
+.DS_Store
+

@@ -1,0 +1,39 @@
+# 启用方式：把本文件复制到 .github/workflows/ci.yml 并提交。
+# 注意：GitHub 不允许没有 `Workflows` 权限的 Personal Access Token 创建/更新 workflow 文件，
+# 用令牌推送前请先在令牌设置里勾上 Permissions → Workflows → Read and write。
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: 安装依赖
+        run: npm ci
+
+      - name: 类型检查
+        run: npm run typecheck
+
+      - name: 单元测试
+        run: npm run test:units
+
+      # 没有 .db 时会自动退回 lib/seed-soups.json 校验题库
+      - name: 题库自检
+        run: npm run data:check
+
+      - name: 生产构建
+        run: npm run build
+        env:
+          NEXT_TELEMETRY_DISABLED: '1'
